@@ -1,0 +1,210 @@
+{
+  "building":{
+    "buildingname": "Forbes",
+    "block": ["SE1"],
+    "totalstorey": [42],
+    "isolator": false,
+    "latitude": 40.632947,
+    "longitude": 29.268641,
+    "vs30": 450,
+    "dd1_ss": 2.692,
+    "dd1_s1": 0.734,
+    "dd2_ss": 1.522,
+    "dd2_s1": 0.403,
+    "dd3_ss": 0.575,
+    "dd3_s1": 0.145,
+    "dd4_ss": 0.343,
+    "dd4_s1": 0.084
+  },
+
+  "SE1": {
+    "blockno": 0,
+    "totalstorey": 42,
+    "basementstorey": 5,
+    "heightstorey": 4.5,
+    "width": 40,
+    "length": 40,
+    "mode": [0.35, 0.48, 0.51, 1.48, 1.81, 2.47, 3.12, 3.33, 3.61],
+    "mainchannel": ["Kat36_ZA_Y[1]", "Kat36_ZA_X[0]", "Kat36_ZA_Y[1]", "Kat36_ZA_Y[1]", "Kat36_ZA_X[0]","Kat36_ZA_Y[1]", "Kat36_ZA_Y[1]", "Kat36_ZA_X[0]","Kat36_ZA_X[0]"],
+    "mainchannel_code": [1, 0, 1, 1, 0, 1, 1, 0, 0],
+    "channels": [
+      {
+      "channelname": "Kat36_ZA_X[0]",
+      "channelcode": 0,
+      "direction": "X",
+      "storey": 36,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat36_ZA_Y[1]",
+      "channelcode": 1,
+      "direction": "Y",
+      "storey": 36,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat36_MK_Y[2]",
+      "channelcode": 2,
+      "direction": "Y",
+      "storey": 36,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat35_MK_X[3]",
+      "channelcode": 3,
+      "direction": "X",
+      "storey": 35,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat35_MK_Y[4]",
+      "channelcode": 4,
+      "direction": "Y",
+      "storey": 35,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat26_ZA_X[5]",
+      "channelcode": 5,
+      "direction": "X",
+      "storey": 26,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat26_ZA_Y[6]",
+      "channelcode": 6,
+      "direction": "Y",
+      "storey": 26,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat17_ZA_X[7]",
+      "channelcode": 7,
+      "direction": "X",
+      "storey": 17,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat17_ZA_Y[8]",
+      "channelcode": 8,
+      "direction": "Y",
+      "storey": 17,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat17_CP_Y[9]",
+      "channelcode": 9,
+      "direction": "Y",
+      "storey": 17,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat2_ZA_X[10]",
+      "channelcode": 10,
+      "direction": "X",
+      "storey": 2,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat2_ZA_Y[11]",
+      "channelcode": 11,
+      "direction": "Y",
+      "storey": 2,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat2_BK_Y[12]",
+      "channelcode": 12,
+      "direction": "Y",
+      "storey": 2,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "KatM1_ZA_X[13]",
+      "channelcode": 13,
+      "direction": "X",
+      "storey": 0,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatM1_ZA_Y[14]",
+      "channelcode": 14,
+      "direction": "Y",
+      "storey": 0,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatM1_YK_Y[15]",
+      "channelcode": 15,
+      "direction": "Y",
+      "storey": 0,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "KatP1_ZA_X[16]",
+      "channelcode": 16,
+      "direction": "X",
+      "storey": -1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP1_ZA_Y[17]",
+      "channelcode": 17,
+      "direction": "Y",
+      "storey": -1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP1_YK_Y[18]",
+      "channelcode": 18,
+      "direction": "Y",
+      "storey": -1,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "KatP5_ZA_X[19]",
+      "channelcode": 19,
+      "direction": "X",
+      "storey": -5,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP5_ZA_Y[20]",
+      "channelcode": 20,
+      "direction": "Y",
+      "storey": -5,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP5_ZA_Z[21]",
+      "channelcode": 21,
+      "direction": "Z",
+      "storey": -5,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP5_OT_Z1[22]",
+      "channelcode": 22,
+      "direction": "Z",
+      "storey": -5,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "KatP5_OT_Z2[23]",
+      "channelcode": 23,
+      "direction": "Z",
+      "storey": -5,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat36_FBA_Y[24]",
+      "channelcode": 24,
+      "direction": "Y",
+      "storey": 36,
+      "location": [1,-1]
+      }
+  
+    ]
+    }
+
+}

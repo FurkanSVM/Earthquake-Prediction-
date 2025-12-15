@@ -1,0 +1,8 @@
+autopeakpicking=True
+semiautopeakpicking=True
+numberofpeaks=6
+intereststart=0.25
+interestend=8
+horizontaldistance=0.05
+prominancefactor=1.5
+semiautorange=0.075

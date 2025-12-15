@@ -1,0 +1,1406 @@
+[2024-05-07 20:04:08,633] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view=None)
+[2024-05-07 20:04:09,563] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-07 20:04:12,632] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-07 20:04:12,816] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-07 20:04:12,817] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-07 20:04:14,715] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-07 20:04:14,718] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-07 20:07:56,601] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view=None)
+[2024-05-07 20:07:57,366] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-07 20:07:58,847] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-07 20:07:59,024] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-07 20:07:59,025] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-07 20:08:00,937] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-07 20:08:00,938] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-07 21:07:31,405] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view=None)
+[2024-05-07 21:07:32,300] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-07 21:07:35,350] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-07 21:07:59,684] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view=None)
+[2024-05-07 21:08:00,387] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-07 21:08:01,890] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-07 21:08:02,075] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-07 21:08:02,076] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-07 21:08:03,922] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-07 21:08:03,926] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-07 21:09:11,621] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view=None)
+[2024-05-07 21:09:12,367] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-07 21:09:13,907] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-07 21:09:51,358] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view=None)
+[2024-05-07 21:09:52,092] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-07 21:09:53,555] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-07 21:09:53,737] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-07 21:09:53,738] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-07 21:09:55,580] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-07 21:09:55,581] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-07 21:11:22,264] [lib.experiment] [DEBUG] Testing session finished on model after epoch 100.
+[2024-05-07 21:11:22,264] [lib.experiment] [INFO] Results:
+ {'Accuracy': 0.9566098816, 'FP': 0.0323987539, 'FN': 0.0309429667, 'FPS': 1000.0}
+[2024-05-12 00:32:32,862] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='mistakes')
+[2024-05-12 00:32:33,779] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 00:32:36,915] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 00:32:37,129] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 00:32:37,130] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 00:32:39,009] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 00:32:39,013] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:30:35,322] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:30:36,054] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:30:37,484] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:30:37,660] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:30:37,661] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:30:39,487] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:30:39,488] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:44:32,525] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:44:33,273] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:44:34,703] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:44:34,881] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:44:34,882] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:44:36,741] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:44:36,743] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:45:27,505] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:45:28,251] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:45:29,663] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:45:29,847] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:45:29,848] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:45:31,703] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:45:31,704] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:47:16,258] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:47:17,014] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:47:18,490] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:47:18,674] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:47:18,675] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:47:20,523] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:47:20,525] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:48:04,681] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:48:05,453] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:48:06,937] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:48:07,133] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:48:07,134] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:48:08,970] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:48:08,971] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:49:09,417] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:49:10,177] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:49:11,632] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:49:11,813] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:49:11,814] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:49:13,674] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:49:13,674] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:50:16,947] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:50:17,743] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:50:19,473] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:50:19,658] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:50:19,658] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:50:21,570] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:50:21,571] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-05-12 01:51:03,169] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-05-12 01:51:03,899] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-05-12 01:51:05,333] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-05-12 01:51:05,506] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-05-12 01:51:05,507] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-05-12 01:51:07,364] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-05-12 01:51:07,365] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-06-30 11:19:57,580] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-06-30 11:19:58,321] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-06-30 11:19:59,759] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-06-30 11:19:59,937] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-06-30 11:19:59,937] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-06-30 11:20:01,834] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-06-30 11:20:01,841] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+
+[2024-06-30 11:22:09,766] [lib.experiment] [DEBUG] CLI Args:
+ Namespace(cfg=None, cpu=False, deterministic=False, epoch=None, exp_name='deney3', mode='test', resume=False, save_predictions=False, view='all')
+[2024-06-30 11:22:10,526] [lib.runner] [INFO] Loading model experiments\deney3\models\model_0100.pt
+[2024-06-30 11:22:11,957] [lib.datasets.tusimple] [INFO] Loading TuSimple annotations...
+[2024-06-30 11:22:12,131] [lib.datasets.tusimple] [INFO] 2782 annotations loaded, with a maximum of 5 lanes in an image.
+[2024-06-30 11:22:12,132] [lib.datasets.lane_dataset] [INFO] Transforming annotations to the model's target format...
+[2024-06-30 11:22:14,052] [lib.datasets.lane_dataset] [INFO] Done.
+[2024-06-30 11:22:14,053] [lib.experiment] [DEBUG] Beginning testing session. CFG used:
+# Model settings
+val_every: 10
+model_checkpoint_interval: 1
+seed: 0
+model:
+  name: LaneATT
+  parameters:
+    backbone: resnet34
+    S: &S 72
+    topk_anchors: 1000
+    anchors_freq_path: 'data/tusimple_anchors_freq.pt'
+    img_h: &img_h 360
+    img_w: &img_w 640
+batch_size: 8
+epochs: 100
+loss_parameters: {}
+train_parameters:
+  conf_threshold:
+  nms_thres: 15.
+  nms_topk: 3000
+test_parameters:
+  conf_threshold: 0.2
+  nms_thres: 45.
+  nms_topk: &max_lanes 5
+optimizer:
+  name: Adam
+  parameters:
+    lr: 0.0003
+lr_scheduler:
+  name: CosineAnnealingLR
+  parameters:
+    T_max: 45400 # 100 * 454 iterations
+
+# Dataset settings
+datasets:
+  train: &train
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: train+val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 1.0
+      augmentations:
+        - name: Affine
+          parameters:
+            translate_px:
+              x: !!python/tuple [-25, 25]
+              y: !!python/tuple [-10, 10]
+            rotate: !!python/tuple [-6, 6]
+            scale: !!python/tuple [0.85, 1.15]
+        - name: HorizontalFlip
+          parameters:
+            p: 0.5
+
+      root: "datasets/tusimple"
+
+  test:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: test
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple-test"
+
+  val:
+    type: LaneDataset
+    parameters:
+      S: *S
+      dataset: tusimple
+      split: val
+      img_size: [*img_h, *img_w]
+      max_lanes: *max_lanes
+      normalize: false
+      aug_chance: 0
+      augmentations:
+      root: "datasets/tusimple"
+

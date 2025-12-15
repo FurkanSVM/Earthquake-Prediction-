@@ -1,0 +1,46 @@
+{
+  "building":{
+    "buildingname": "Yalova Devlet",
+    "block": ["YD"],
+    "totalstorey": [3],
+    "isolator": true,
+    "latitude": 40.632947,
+    "longitude": 29.268641,
+    "vs30": 450,
+    "dd1_ss": 2.692,
+    "dd1_s1": 0.734,
+    "dd2_ss": 1.522,
+    "dd2_s1": 0.403,
+    "dd3_ss": 0.575,
+    "dd3_s1": 0.145,
+    "dd4_ss": 0.343,
+    "dd4_s1": 0.084
+  },
+
+  "YD": {
+    "blockno": 0,
+    "totalstorey": 3,
+    "basementstorey": 0,
+    "heightstorey": 4.5,
+    "width": 40,
+    "length": 40,
+    "modes": [2.442, 6.442, 
+              3.017, 3.992, 8.625, 
+              2.442, 6.616, 
+              2.558, 6.500, 11.258,
+              2.575, 3.025, 3.667,
+              2.450, 3.992, 5.458, 6.483],
+    "mainchannel": ["KAT3-11-X[0]", "KAT3-11-X[0]", 
+                    "KAT3-11-Y[1]", "KAT3-11-Y[1]", "KAT3-11-Y[1]", 
+                    "KAT3-10-X[4]", "KAT3-10-X[4]",
+                    "KAT3-10-Y[5]", "KAT3-10-Y[5]", "KAT3-10-Y[5]",
+                    "KAT2-9-X[16]", "KAT2-9-X[16]", "KAT2-9-X[16]",
+                    "KAT2-9-Y[17]", "KAT2-9-Y[17]", "KAT2-9-Y[17]", "KAT2-9-Y[17]"],
+    "mainchannel_code": [0, 0, 1, 1, 1, 4, 4, 5, 5, 5, 16, 16, 16, 17, 17, 17, 17],
+    "mainchannel_direction": ["X", "X", "Y", "Y", "Y", "X", "X", "Y", "Y", "Y", "X", "X", "X", "Y", "Y", "Y", "Y"],
+    "channels": [
+      
+    ]
+    }
+
+}

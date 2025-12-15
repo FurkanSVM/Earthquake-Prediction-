@@ -1,0 +1,119 @@
+{
+  "building":{
+    "buildingname": "CEDAS - Building 1",
+    "block": ["Building1"],
+    "totalstorey": [9],
+    "isolator": false,
+    "latitude": 40.632947,
+    "longitude": 29.268641,
+    "vs30": 450,
+    "dd1_ss": 2.692,
+    "dd1_s1": 0.734,
+    "dd2_ss": 1.522,
+    "dd2_s1": 0.403,
+    "dd3_ss": 0.575,
+    "dd3_s1": 0.145,
+    "dd4_ss": 0.343,
+    "dd4_s1": 0.084
+  },
+
+  "Building1": {
+    "blockno": 0,
+    "totalstorey": 9,
+    "basementstorey": 1,
+    "heightstorey": 3.2,
+    "width": 10,
+    "length": 12,
+    "mode": [0.35, 0.48, 0.51, 1.48, 1.81, 2.47, 3.12, 3.33, 3.61],
+    "mainchannel": ["C1-X", "C1-Y", "C2-X", "C2-Y", "C5-X", "C5-Y", "C7-X", "C7-Y", "C8-X", "C8-Y", "C1B-X", "C1B-Y"],
+    "mainchannel_code": [1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0],
+    "channels": [
+      {
+      "channelname": "C1-X",
+      "channelcode": 0,
+      "direction": "X",
+      "storey": -1,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C1-Y",
+      "channelcode": 1,
+      "direction": "Y",
+      "storey": -1,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C2-X",
+      "channelcode": 2,
+      "direction": "X",
+      "storey": 0,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C2-X",
+      "channelcode": 3,
+      "direction": "Y",
+      "storey": 0,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C5-X",
+      "channelcode": 4,
+      "direction": "X",
+      "storey": 2,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C5-Y",
+      "channelcode": 5,
+      "direction": "Y",
+      "storey": 2,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C7-X",
+      "channelcode": 6,
+      "direction": "X",
+      "storey": 4,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C7-Y",
+      "channelcode": 7,
+      "direction": "Y",
+      "storey": 4,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C8-X",
+      "channelcode": 8,
+      "direction": "X",
+      "storey": 6,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C8-Y",
+      "channelcode": 9,
+      "direction": "Y",
+      "storey": 6,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "C1B-X",
+      "channelcode": 10,
+      "direction": "X",
+      "storey": 7,
+      "location": [1,-0.6]
+      },
+      {
+      "channelname": "C1B-Y",
+      "channelcode": 11,
+      "direction": "Y",
+      "storey": 7,
+      "location": [1,-0.6]
+      }
+  
+    ]
+    }
+
+}

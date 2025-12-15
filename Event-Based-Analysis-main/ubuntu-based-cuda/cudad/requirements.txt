@@ -1,0 +1,11 @@
+opencv-python 
+pyyaml 
+scipy
+imgaug 
+numpy==1.23.5
+tdqm
+p_tqdm==1.4.0
+ujson
+scikit-learn
+tensorboard==2.3.0
+

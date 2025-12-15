@@ -1,0 +1,13 @@
+plottimeseries=False
+plotspectrogram=False
+plotspectrum=False
+figsizex=8
+figsizey=10
+titlefsize=14
+labelfsize=10
+legendfsize=9
+linewidth=1
+dpi=300
+spectrumxlim=12
+spectrumxscale=linear
+spectrumyscale=linear

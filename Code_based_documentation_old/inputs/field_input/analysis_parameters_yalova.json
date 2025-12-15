@@ -1,0 +1,26 @@
+{
+    "channelfilter": true,
+    "plnoisefilter": false,
+    "plnoisefactor": 3,
+    "baseline": true,
+    "baselinetype": "average",
+    "baselineorder": 2,
+    "filter": true,
+    "filtertype": "bandpass",
+    "lowcut": 15,
+    "highcut": 0.1,
+    "order": 3,
+    "modalcutoffthresh": 0.2,
+    "modalorder": 3,
+    "modaldispresample": false,
+    "resamplefactor": 10,
+    "accelerationunit": "mg",
+    "spectrogramnperseg": 4,
+    "spectrumwindowlength": 120,
+    "spectrumoverlap": 2,
+    "spectrumscale": "PSD",
+    "responsespectrumdelta": 0.01,
+    "responsespectrumend": 4,
+    "responsespectrumdamping": 0.05
+  }
+

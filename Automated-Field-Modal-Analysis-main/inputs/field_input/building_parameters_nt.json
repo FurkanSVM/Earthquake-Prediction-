@@ -1,0 +1,261 @@
+{
+  "building":{
+    "buildingname": "EMAAR - North Tower",
+    "block": ["NT"],
+    "totalstorey": [61],
+    "isolator": false,
+    "latitude": 40.632947,
+    "longitude": 29.268641,
+    "vs30": 450,
+    "dd1_ss": 2.692,
+    "dd1_s1": 0.734,
+    "dd2_ss": 1.522,
+    "dd2_s1": 0.403,
+    "dd3_ss": 0.575,
+    "dd3_s1": 0.145,
+    "dd4_ss": 0.343,
+    "dd4_s1": 0.084
+  },
+
+  "NT": {
+    "blockno": 0,
+    "totalstorey": 61,
+    "basementstorey": 11,
+    "heightstorey": 4.5,
+    "width": 40,
+    "length": 40,
+    "windspeedchannel": "WindSpeed[32]",
+    "damping": [2.641, 2.486, 2.058, 0.955, 1.250, 0.886, 0.821, 0.864, 0.932, 1.167],
+    "modes": [0.28, 0.33, 0.45, 1.16, 1.20, 1.38, 2.26, 2.50, 3.32, 3.91],
+    "mainchannel": ["Kat49_ELK_Y[1]", "Kat49_ELK_X[0]", "Kat49_ELK_Y[1]", "Kat49_ELK_X[0]", "Kat49_ELK_Y[1]", "Kat49_ELK_Y[1]", "Kat49_ELK_X[0]", "Kat49_ELK_X[0]", "Kat49_ELK_X[0]", "Kat49_ELK_Y[1]"],
+    "mainchannel_code": [1, 0, 1, 0, 1, 1, 0, 0, 0, 1],
+    "mainchannel_direction": ["Y", "X", "Y", "X", "Y", "Y", "X", "X", "X", "Y"],
+    "channels": [
+      {
+      "channelname": "Kat49_ELK_X[0]",
+      "channelcode": 0,
+      "direction": "X",
+      "storey": 49,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat49_ELK_Y[1]",
+      "channelcode": 1,
+      "direction": "Y",
+      "storey": 49,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat49_BKM_Y[2]",
+      "channelcode": 2,
+      "direction": "Y",
+      "storey": 49,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat42_ELK_X[3]",
+      "channelcode": 3,
+      "direction": "X",
+      "storey": 42,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat42_ELK_Y[4]",
+      "channelcode": 4,
+      "direction": "Y",
+      "storey": 42,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat42_BKM_Y[5]",
+      "channelcode": 5,
+      "direction": "Y",
+      "storey": 42,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat42_KLN_Y[6]",
+      "channelcode": 6,
+      "direction": "Y",
+      "storey": 42,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "Kat29_ELK_X[7]",
+      "channelcode": 7,
+      "direction": "X",
+      "storey": 29,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat29_ELK_Y[8]",
+      "channelcode": 8,
+      "direction": "Y",
+      "storey": 29,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat29_BKM_Y[9]",
+      "channelcode": 9,
+      "direction": "Y",
+      "storey": 29,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat25_ELK_X[10]",
+      "channelcode": 10,
+      "direction": "X",
+      "storey": 25,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat25_ELK_Y[11]",
+      "channelcode": 11,
+      "direction": "Y",
+      "storey": 25,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat25_BKM_Y[12]",
+      "channelcode": 12,
+      "direction": "Y",
+      "storey": 25,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat25_KLN_Y[13]",
+      "channelcode": 13,
+      "direction": "Y",
+      "storey": 25,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "Kat20_ELK_X[14]",
+      "channelcode": 14,
+      "direction": "X",
+      "storey": 20,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat20_ELK_Y[15]",
+      "channelcode": 15,
+      "direction": "Y",
+      "storey": 20,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat20_BKM_Y[16]",
+      "channelcode": 16,
+      "direction": "Y",
+      "storey": 20,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat10_ELK_X[17]",
+      "channelcode": 17,
+      "direction": "X",
+      "storey": 10,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat10_ELK_Y[18]",
+      "channelcode": 18,
+      "direction": "Y",
+      "storey": 10,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat10_BKM_Y[19]",
+      "channelcode": 19,
+      "direction": "Y",
+      "storey": 10,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat10_KLN_Y[20]",
+      "channelcode": 20,
+      "direction": "Y",
+      "storey": 10,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "B1_ELK_X[21]",
+      "channelcode": 21,
+      "direction": "X",
+      "storey": -1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B1_ELK_Y[22]",
+      "channelcode": 22,
+      "direction": "Y",
+      "storey": -1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B1_ZA_Y[23]",
+      "channelcode": 23,
+      "direction": "Y",
+      "storey": -1,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "B7_KA_X[24]",
+      "channelcode": 24,
+      "direction": "X",
+      "storey": -7,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B7_KA_Y[25]",
+      "channelcode": 25,
+      "direction": "Y",
+      "storey": -7,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B7_ZA_Y[26]",
+      "channelcode": 26,
+      "direction": "Y",
+      "storey": -7,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "B11_KA_X[27]",
+      "channelcode": 27,
+      "direction": "X",
+      "storey": -11,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B11_KA_Y[28]",
+      "channelcode": 28,
+      "direction": "Y",
+      "storey": -11,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B11_KA_Z[29]",
+      "channelcode": 29,
+      "direction": "Z",
+      "storey": -11,
+      "location": [1,1]
+      },
+      {
+      "channelname": "B11_ZA_Z1[30]",
+      "channelcode": 30,
+      "direction": "Z",
+      "storey": -11,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "B11_ZA_Z2[31]",
+      "channelcode": 31,
+      "direction": "Z",
+      "storey": -11,
+      "location": [1,-1]
+      }
+    ]
+    }
+
+}

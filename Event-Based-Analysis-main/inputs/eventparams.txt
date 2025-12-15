@@ -1,0 +1,6 @@
+eq_latitude=40.4269
+eq_longitude=28.8319
+date=2023.12.04
+time=10:42:20
+magnitude=5.1
+location=KUMYAKA-MUDANYA (BURSA)

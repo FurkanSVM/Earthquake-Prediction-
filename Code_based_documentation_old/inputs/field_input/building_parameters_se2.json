@@ -1,0 +1,148 @@
+{
+  "building":{
+    "buildingname": "EMAAR - SE2",
+    "block": ["SE2"],
+    "totalstorey": [38],
+    "isolator": false,
+    "latitude": 40.632947,
+    "longitude": 29.268641,
+    "vs30": 450,
+    "dd1_ss": 2.692,
+    "dd1_s1": 0.734,
+    "dd2_ss": 1.522,
+    "dd2_s1": 0.403,
+    "dd3_ss": 0.575,
+    "dd3_s1": 0.145,
+    "dd4_ss": 0.343,
+    "dd4_s1": 0.084
+  },
+
+  "SE2": {
+    "blockno": 0,
+    "totalstorey": 38,
+    "basementstorey": 5,
+    "heightstorey": 4.5,
+    "width": 40,
+    "length": 40,
+    "modes": [0.45, 0.52, 0.85, 1.81, 2.02, 2.47, 2.93, 3.23, 3.62, 4.35],
+    "mainchannel": ["Kat32_ZA_Y[1]", "Kat32_ZA_X[0]", "Kat32_ZA_Y[1]", "Kat32_ZA_Y[1]", "Kat32_ZA_X[0]","Kat32_ZA_Y[1]", "Kat32_ZA_X[0]", "Kat32_ZA_X[0]", "Kat32_ZA_Y[1]","Kat32_ZA_X[0]"],
+    "mainchannel_code": [1, 0, 1, 1, 0, 1, 0, 0, 1, 0],
+    "mainchannel_direction": ["Y", "X", "Y", "Y", "X", "Y", "X", "X", "Y", "X"],
+    "channels": [
+      {
+      "channelname": "Kat32_ZA_X[0]",
+      "channelcode": 0,
+      "direction": "X",
+      "storey": 32,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat32_ZA_Y[1]",
+      "channelcode": 1,
+      "direction": "Y",
+      "storey": 32,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat32_MK_Y[2]",
+      "channelcode": 2,
+      "direction": "Y",
+      "storey": 32,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "Kat16_ZA_X[3]",
+      "channelcode": 3,
+      "direction": "X",
+      "storey": 16,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat16_ZA_Y[4]",
+      "channelcode": 4,
+      "direction": "Y",
+      "storey": 16,
+      "location": [1,1]
+      },
+      {
+      "channelname": "Kat16_MK_Y[5]",
+      "channelcode": 5,
+      "direction": "Y",
+      "storey": 16,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "KatL_ZA_X[6]",
+      "channelcode": 6,
+      "direction": "X",
+      "storey": 1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatL_ZA_Y[7]",
+      "channelcode": 7,
+      "direction": "Y",
+      "storey": 1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP1_ZA_X[8]",
+      "channelcode": 8,
+      "direction": "X",
+      "storey": -1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP1_ZA_Y[9]",
+      "channelcode": 9,
+      "direction": "Y",
+      "storey": -1,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP1_KR_Y[10]",
+      "channelcode": 10,
+      "direction": "Y",
+      "storey": -1,
+      "location": [1,-1]
+      },
+      {
+      "channelname": "KatP5_ZA_X[11]",
+      "channelcode": 11,
+      "direction": "X",
+      "storey": -5,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP5_ZA_Y[12]",
+      "channelcode": 12,
+      "direction": "Y",
+      "storey": -5,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP5_ZA_Z[13]",
+      "channelcode": 13,
+      "direction": "Z",
+      "storey": -5,
+      "location": [1,1]
+      },
+      {
+      "channelname": "KatP5_OT_Z1[14]",
+      "channelcode": 14,
+      "direction": "Z",
+      "storey": -5,
+      "location": [-1,1]
+      },
+      {
+      "channelname": "KatP5_OT_Z2[15]",
+      "channelcode": 15,
+      "direction": "Z",
+      "storey": -5,
+      "location": [-1,-1]
+      }
+ 
+    ]
+    }
+
+}

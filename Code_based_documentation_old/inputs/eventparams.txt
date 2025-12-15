@@ -1,0 +1,6 @@
+eq_latitude=40.7217
+eq_longitude=29.0994
+date=2023.12.17
+time=20:53:52
+magnitude=4.1
+location=Çınarcık (Yalova)
